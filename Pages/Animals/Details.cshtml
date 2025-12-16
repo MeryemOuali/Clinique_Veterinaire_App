@@ -1,0 +1,20 @@
+﻿@page "{id:int}"
+@model Clinique_VeterinaireApp.Pages.Animals.DetailsModel
+@{
+    ViewData["Title"] = "Détails de l'animal";
+}
+
+<h2>Détails de l'animal</h2>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <p><strong>Nom :</strong> @Model.Animal.Nom</p>
+        <p><strong>Espèce :</strong> @Model.Animal.Espece</p>
+        <p><strong>Race :</strong> @Model.Animal.Race</p>
+        <p><strong>Date de naissance :</strong> @Model.Animal.DateNaissance.ToShortDateString()</p>
+        <p><strong>Propriétaire :</strong> @Model.Animal.Proprietaire.Nom</p>
+    </div>
+</div>
+
+<a asp-page="/Animals/Index" class="btn btn-secondary">Retour à la liste</a>
+

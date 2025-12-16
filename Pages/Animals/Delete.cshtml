@@ -1,0 +1,19 @@
+﻿@page "{id:int}"
+@model Clinique_VeterinaireApp.Pages.Animals.DeleteModel
+@{
+    ViewData["Title"] = "Supprimer un animal";
+}
+
+<h2>Supprimer un animal</h2>
+
+<div class="alert alert-danger">
+    <h4>Attention !</h4>
+    <p>Voulez-vous vraiment supprimer l’animal <strong>@Model.Animal.Nom</strong> ?</p>
+</div>
+
+<form method="post">
+    <input type="hidden" asp-for="Animal.Id" />
+
+    <button type="submit" class="btn btn-danger">Supprimer</button>
+    <a asp-page="/Animals/Index" class="btn btn-secondary">Annuler</a>
+</form>

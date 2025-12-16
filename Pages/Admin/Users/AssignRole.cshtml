@@ -1,0 +1,17 @@
+﻿@page
+@model AssignRoleModel
+
+<h2>Attribuer un rôle</h2>
+
+<p>Utilisateur : <strong>@Model.User.Email</strong></p>
+
+<form method="post">
+    <select asp-for="SelectedRole" class="form-control mb-2">
+        @foreach (var role in Model.Roles)
+        {
+            <option value="@role.Name">@role.Name</option>
+        }
+    </select>
+
+    <button class="btn btn-primary">Enregistrer</button>
+</form>

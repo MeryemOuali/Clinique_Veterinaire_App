@@ -1,0 +1,33 @@
+﻿@page
+@model Clinique_VeterinaireApp.Pages.Admin.Users.IndexModel
+
+<h2>Gestion des utilisateurs</h2>
+
+<a asp-page="Create" class="btn btn-success mb-3">+ Ajouter utilisateur</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model.Users)
+        {
+            <tr>
+                <td>@user.Email</td>
+                <td>@user.Nom</td>
+                <td>@user.Prenom</td>
+                <td>
+                    <a asp-page="Edit" asp-route-id="@user.Id" class="btn btn-warning btn-sm">Modifier</a>
+                    <a asp-page="AssignRole" asp-route-id="@user.Id" class="btn btn-info btn-sm">Rôles</a>
+                    <a asp-page="Delete" asp-route-id="@user.Id" class="btn btn-danger btn-sm">Supprimer</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

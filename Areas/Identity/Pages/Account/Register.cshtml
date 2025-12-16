@@ -1,0 +1,19 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Créer un compte";
+}
+
+<h2>Créer un compte</h2>
+
+<form method="post">
+    <input asp-for="Input.Nom" class="form-control mb-2" placeholder="Nom" />
+    <input asp-for="Input.Prenom" class="form-control mb-2" placeholder="Prénom" />
+    <input asp-for="Input.Email" class="form-control mb-2" placeholder="Email" />
+    <input asp-for="Input.Password" type="password" class="form-control mb-2" placeholder="Mot de passe" />
+    <input asp-for="Input.ConfirmPassword" type="password" class="form-control mb-2" placeholder="Confirmer mot de passe" />
+
+    <button type="submit" class="btn btn-success">S'inscrire</button>
+</form>
+
+<div asp-validation-summary="All" class="text-danger"></div>

@@ -1,0 +1,42 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>aspnet-Clinique_VeterinaireApp-c8674f73-6220-4e75-b6ed-5a02a27b5e0b</UserSecretsId>
+    <RootNamespace>Clinique_VeterinaireApp</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Pages\Admin\NewFolder1\**" />
+    <Compile Remove="Pages\Admin\NewFolder\**" />
+    <Content Remove="Pages\Admin\NewFolder1\**" />
+    <Content Remove="Pages\Admin\NewFolder\**" />
+    <EmbeddedResource Remove="Pages\Admin\NewFolder1\**" />
+    <EmbeddedResource Remove="Pages\Admin\NewFolder\**" />
+    <None Remove="Pages\Admin\NewFolder1\**" />
+    <None Remove="Pages\Admin\NewFolder\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="8.0.22" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.22" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.22" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.22" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.22" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.22" />
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.22" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Data\Models\Services\" />
+    <Folder Include="Pages\Admin\Logs\" />
+    <Folder Include="Pages\Admin\Settings\" />
+    <Folder Include="Pages\Assistant\" />
+    <Folder Include="Pages\Client\" />
+    <Folder Include="Pages\Profile\" />
+    <Folder Include="Pages\Reception\" />
+  </ItemGroup>
+
+</Project>

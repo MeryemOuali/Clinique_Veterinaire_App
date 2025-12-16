@@ -1,0 +1,14 @@
+﻿@page
+@model EditModel
+
+<h2>Modifier utilisateur</h2>
+
+<form method="post">
+    <input asp-for="User.Id" type="hidden" />
+    <input asp-for="User.Email" class="form-control mb-2" />
+    <input asp-for="User.Nom" class="form-control mb-2" />
+    <input asp-for="User.Prenom" class="form-control mb-2" />
+
+    <button class="btn btn-primary">Enregistrer</button>
+</form>
+

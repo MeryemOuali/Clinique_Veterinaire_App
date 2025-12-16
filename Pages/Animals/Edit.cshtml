@@ -1,0 +1,48 @@
+﻿@page "{id:int}"
+@model Clinique_VeterinaireApp.Pages.Animals.EditModel
+@{
+    ViewData["Title"] = "Modifier un animal";
+}
+
+<h2>Modifier un animal</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="Animal.Id" />
+
+    <div class="mb-3">
+        <label asp-for="Animal.Nom" class="form-label"></label>
+        <input asp-for="Animal.Nom" class="form-control" />
+        <span asp-validation-for="Animal.Nom" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Animal.Espece" class="form-label"></label>
+        <input asp-for="Animal.Espece" class="form-control" />
+        <span asp-validation-for="Animal.Espece" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Animal.Race" class="form-label"></label>
+        <input asp-for="Animal.Race" class="form-control" />
+        <span asp-validation-for="Animal.Race" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Animal.DateNaissance" class="form-label"></label>
+        <input asp-for="Animal.DateNaissance" type="date" class="form-control" />
+        <span asp-validation-for="Animal.DateNaissance" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Animal.ProprietaireId" class="form-label"></label>
+        <select asp-for="Animal.ProprietaireId" asp-items="Model.ProprietairesSelectList" class="form-select"></select>
+        <span asp-validation-for="Animal.ProprietaireId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+    <a asp-page="/Animals/Index" class="btn btn-secondary">Annuler</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

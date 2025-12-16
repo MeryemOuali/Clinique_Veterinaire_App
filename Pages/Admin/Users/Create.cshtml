@@ -1,0 +1,17 @@
+﻿@page
+@model CreateModel
+
+<h2>Ajouter un utilisateur</h2>
+
+<form method="post">
+    <input asp-for="User.Email" class="form-control mb-2" placeholder="Email" />
+    <input asp-for="User.UserName" class="form-control mb-2" placeholder="Nom utilisateur" />
+    <input asp-for="User.Nom" class="form-control mb-2" placeholder="Nom" />
+    <input asp-for="User.Prenom" class="form-control mb-2" placeholder="Prénom" />
+    <input asp-for="Password" type="password" class="form-control mb-2" placeholder="Mot de passe" />
+
+    <button class="btn btn-success">Créer</button>
+</form>
+
+<div asp-validation-summary="All" class="text-danger"></div>
+

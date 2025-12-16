@@ -1,0 +1,40 @@
+﻿@page
+@model Clinique_VeterinaireApp.Pages.Animals.IndexModel
+@{
+    ViewData["Title"] = "Liste des animaux";
+}
+
+<h2>Animaux</h2>
+
+<a asp-page="/Animals/Create" class="btn btn-primary mb-3">Ajouter un animal</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Espèce</th>
+            <th>Race</th>
+            <th>Date de naissance</th>
+            <th>Propriétaire</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var animal in Model.Animaux)
+        {
+            <tr>
+                <td>@animal.Nom</td>
+                <td>@animal.Espece</td>
+                <td>@animal.Race</td>
+                <td>@animal.DateNaissance.ToShortDateString()</td>
+                <td>@animal.Proprietaire.Nom</td>
+                <td>
+                    <a asp-page="/Animals/Details" asp-route-id="@animal.Id" class="btn btn-info btn-sm">Détails</a>
+                    <a asp-page="/Animals/Edit" asp-route-id="@animal.Id" class="btn btn-warning btn-sm">Editer</a>
+                    <a asp-page="/Animals/Delete" asp-route-id="@animal.Id" class="btn btn-danger btn-sm">Supprimer</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
