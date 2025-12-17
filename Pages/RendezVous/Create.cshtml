@@ -1,0 +1,39 @@
+﻿@page
+@model Clinique_VeterinaireApp.Pages.RendezVous.CreateModel
+
+<h2>Nouvel rendez-vous</h2>
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="RendezVous.Date"></label>
+        <input asp-for="RendezVous.Date" type="datetime-local" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="RendezVous.AnimalId">Animal</label>
+        <select asp-for="RendezVous.AnimalId" class="form-select" asp-items="@(new SelectList(Model.Animaux, "Id", "Nom"))">
+            <option value="">-- Sélectionner un animal --</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="RendezVous.VeterinaireId">Vétérinaire</label>
+        <select asp-for="RendezVous.VeterinaireId" class="form-select" asp-items="@(new SelectList(Model.Veterinaires, "Id", "UserName"))">
+            <option value="">-- Sélectionner un vétérinaire --</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="RendezVous.Statut">Statut</label>
+        <select asp-for="RendezVous.Statut" class="form-select">
+            <option>En attente</option>
+            <option>Confirmé</option>
+            <option>Annulé</option>
+            <option>Terminé</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">Créer</button>
+    <a asp-page="/RendezVous/Index" class="btn btn-secondary">Annuler</a>
+</form>
+

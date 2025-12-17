@@ -1,0 +1,64 @@
+﻿@page
+@model Clinique_VeterinaireApp.Pages.Assistant.Dashboard.IndexModel
+
+@{
+    ViewData["Title"] = "Dashboard Assistant";
+}
+
+<h1 class="mb-2">Dashboard Assistant</h1>
+<p class="text-muted">Espace vétérinaire / personnel médical</p>
+
+<hr />
+
+<div class="row">
+
+    <!-- Animaux -->
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">🐾 Animaux</h5>
+                <p class="card-text">Dossiers des patients</p>
+                <a asp-page="/Animals/Index" class="btn btn-primary">
+                    Accéder
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Consultations -->
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">🩺 Consultations</h5>
+                <p class="card-text">Historique médical</p>
+                <a asp-page="/Consultations/Index" class="btn btn-success">
+                    Accéder
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rendez-vous -->
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">📅 Rendez-vous</h5>
+                <p class="card-text">Planning des consultations</p>
+                <a asp-page="/RendezVous/Index" class="btn btn-info">
+                    Accéder
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<hr />
+
+<a asp-area="Identity"
+   asp-page="/Account/Logout"
+   class="btn btn-danger">
+    🔒 Se déconnecter
+</a>
+
+

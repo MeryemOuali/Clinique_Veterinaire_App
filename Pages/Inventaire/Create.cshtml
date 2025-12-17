@@ -1,0 +1,33 @@
+﻿@page
+@model Clinique_VeterinaireApp.Pages.Inventaire.CreateModel
+@{
+    ViewData["Title"] = "Ajouter un produit";
+}
+
+<h1>Ajouter un produit</h1>
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="Item.Nom" class="form-label"></label>
+        <input asp-for="Item.Nom" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Item.Type" class="form-label"></label>
+        <select asp-for="Item.Type" class="form-control">
+            <option>Médicament</option>
+            <option>Matériel</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Item.Quantite" class="form-label"></label>
+        <input asp-for="Item.Quantite" class="form-control" type="number" min="0" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Item.Description" class="form-label"></label>
+        <textarea asp-for="Item.Description" class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success">Enregistrer</button>
+    <a asp-page="Index" class="btn btn-secondary">Annuler</a>
+</form>
+

@@ -8,5 +8,10 @@
         public DateTime Date { get; set; }
         public decimal Montant { get; set; }
         public string Description { get; set; }
+
+        // Nouveaux champs ajoutés
+        public bool EstPaye { get; set; }
+        public DateTime? DatePaiement { get; set; }
+        public string ModePaiement { get; set; }
     }
 }

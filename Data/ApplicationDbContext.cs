@@ -16,8 +16,8 @@ namespace Clinique_VeterinaireApp.Data
         public DbSet<Consultation> Consultations { get; set; }
         public DbSet<RendezVous> RendezVous { get; set; }
         public DbSet<Facture> Factures { get; set; }
-        public DbSet<Proprietaire> Proprietaires { get; set; } 
-
+        public DbSet<Proprietaire> Proprietaires { get; set; }
+        public DbSet<InventaireItem> Inventaire { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -35,8 +35,7 @@ namespace Clinique_VeterinaireApp.Data
                 .WithMany()
                 .HasForeignKey(f => f.ClientId)
                 .OnDelete(DeleteBehavior.Restrict);
-        
-
+ 
             // Relation Consultation -> Assistant sans cascade
             modelBuilder.Entity<Consultation>()
                 .HasOne(c => c.Assistant)
@@ -46,9 +45,9 @@ namespace Clinique_VeterinaireApp.Data
 
             // Relation RendezVous -> Receptionniste sans cascade
             modelBuilder.Entity<RendezVous>()
-                .HasOne(r => r.Receptionniste)
+                .HasOne(r => r.Veterinaire)
                 .WithMany()
-                .HasForeignKey(r => r.ReceptionnisteId)
+                .HasForeignKey(r => r.VeterinaireId)
                 .OnDelete(DeleteBehavior.Restrict);
         }
     }

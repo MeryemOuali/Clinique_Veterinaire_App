@@ -1,0 +1,32 @@
+﻿@page
+@model Clinique_VeterinaireApp.Pages.RendezVous.CalendarModel
+
+<h2>Calendrier des rendez-vous</h2>
+
+<div id="calendar"></div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var calendarEl = document.getElementById('calendar');
+        var calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'dayGridMonth',
+            headerToolbar: {
+                left: 'prev,next today',
+                center: 'title',
+                right: 'dayGridMonth,timeGridWeek,timeGridDay'
+            },
+            events: [
+                @foreach (var rv in Model.RendezVousList)
+                {
+                        <text>
+                        {
+                            title: '@rv.Animal.Nom - @rv.Veterinaire?.UserName (@rv.Statut)',
+                            start: '@rv.Date.ToString("yyyy-MM-ddTHH:mm:ss")'
+                        },
+                        </text>
+                }
+            ]
+        });
+        calendar.render();
+    });
+</script>

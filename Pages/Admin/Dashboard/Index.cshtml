@@ -12,48 +12,96 @@
 
 <div class="row">
 
+    <!-- Utilisateurs -->
     <div class="col-md-4 mb-3">
         <div class="card shadow-sm h-100">
             <div class="card-body text-center">
                 <h5 class="card-title">👥 Utilisateurs</h5>
                 <p class="card-text">Gestion des comptes et des rôles</p>
-                <a asp-page="/Admin/Users/Index" class="btn btn-dark">
-                    Accéder
+                <a asp-page="/Admin/Users/Index" class="btn btn-dark">Accéder</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Animaux -->
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">🐾 Animaux</h5>
+                <p class="card-text">Gestion des animaux et des propriétaires</p>
+                <a asp-page="/Animals/Index" class="btn btn-primary">Accéder</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rendez-vous -->
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">📅 Rendez-vous</h5>
+                <p class="card-text">Planification et suivi des rendez-vous</p>
+                <a asp-page="/RendezVous/Index" class="btn btn-success">Accéder</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Facturation -->
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">🧾 Facturation</h5>
+                <p class="card-text">Gestion des factures et paiements</p>
+                <a asp-page="/Factures/Index" class="btn btn-warning">Accéder</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inventaire -->
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">📦 Inventaire</h5>
+                <p class="card-text">Suivi des médicaments et matériels</p>
+                <a asp-page="/Inventaire/Index" class="btn btn-info">
+                    📦 Inventaire
                 </a>
             </div>
         </div>
     </div>
 
+    <!-- Paramètres -->
     <div class="col-md-4 mb-3">
         <div class="card shadow-sm h-100">
             <div class="card-body text-center">
                 <h5 class="card-title">⚙️ Paramètres</h5>
-                <p class="card-text">Configuration générale</p>
-                <a asp-page="/Admin/Settings/Index" class="btn btn-secondary">
-                    Accéder
-                </a>
+                <p class="card-text">Configuration générale du système</p>
+                <a asp-page="/Admin/Settings/Index" class="btn btn-secondary">Accéder</a>
             </div>
         </div>
     </div>
 
+    <!-- Journaux -->
     <div class="col-md-4 mb-3">
         <div class="card shadow-sm h-100">
             <div class="card-body text-center">
                 <h5 class="card-title">📊 Journaux</h5>
                 <p class="card-text">Surveillance et activité</p>
-                <a asp-page="/Admin/Logs/Index" class="btn btn-info">
-                    Accéder
-                </a>
+                <a asp-page="/Admin/Logs/Index" class="btn btn-dark">Accéder</a>
             </div>
         </div>
     </div>
+
+    
 
 </div>
 
 <hr />
 
-<a asp-area="Identity"
-   asp-page="/Account/Logout"
-   class="btn btn-danger">
-    🔒 Se déconnecter
-</a>
+<!-- Déconnexion -->
+<form method="post" asp-area="Identity" asp-page="/Account/Logout">
+    <button type="submit" class="btn btn-danger">
+        🔒 Se déconnecter
+    </button>
+</form>
+
+

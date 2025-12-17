@@ -1,0 +1,19 @@
+﻿@page "{id:int}"
+@model Clinique_VeterinaireApp.Pages.Factures.DeleteModel
+@{
+    ViewData["Title"] = "Supprimer Facture";
+}
+
+<h1>Supprimer Facture</h1>
+
+<div>
+    <p>Voulez-vous vraiment supprimer cette facture ?</p>
+    <p><strong>Client :</strong> @Model.Facture.Client.UserName</p>
+    <p><strong>Date :</strong> @Model.Facture.Date.ToShortDateString()</p>
+    <p><strong>Montant :</strong> @Model.Facture.Montant €</p>
+</div>
+
+<form method="post">
+    <button type="submit" class="btn btn-danger">Supprimer</button>
+    <a asp-page="/Factures/Index" class="btn btn-secondary">Annuler</a>
+</form>

@@ -1,0 +1,37 @@
+﻿@page
+@model Clinique_VeterinaireApp.Pages.RendezVous.IndexModel
+
+<h2>Liste des rendez-vous</h2>
+
+<a asp-page="/RendezVous/Create" class="btn btn-success mb-3">
+    ➕ Nouveau rendez-vous
+</a>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Animal</th>
+            <th>Vétérinaire</th>
+            <th>Réceptionniste</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.RendezVousList)
+        {
+            <tr>
+                <td>@item.Date.ToString("g")</td>
+                <td>@item.Animal.Nom</td>
+                <td>@item.Veterinaire?.UserName</td>
+                <td>@item.Receptionniste?.UserName</td>
+                <td>@item.Statut</td>
+                <td>
+                    <a asp-page="/RendezVous/Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">✏️ Modifier</a>
+                    <a asp-page="/RendezVous/Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">🗑 Supprimer</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

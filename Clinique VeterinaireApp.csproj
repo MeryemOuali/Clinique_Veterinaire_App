@@ -33,10 +33,16 @@
     <Folder Include="Data\Models\Services\" />
     <Folder Include="Pages\Admin\Logs\" />
     <Folder Include="Pages\Admin\Settings\" />
-    <Folder Include="Pages\Assistant\" />
-    <Folder Include="Pages\Client\" />
     <Folder Include="Pages\Profile\" />
     <Folder Include="Pages\Reception\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EditorConfigFiles Remove="C:\Users\hp\source\repos\Clinique VeterinaireApp\Clinique VeterinaireApp\.editorconfig" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="C:\Users\hp\source\repos\Clinique VeterinaireApp\Clinique VeterinaireApp\.editorconfig" />
   </ItemGroup>
 
 </Project>

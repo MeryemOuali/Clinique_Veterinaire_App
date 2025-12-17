@@ -183,7 +183,17 @@ namespace Clinique_VeterinaireApp.Migrations
                     b.Property<DateTime>("Date")
                         .HasColumnType("datetime2");
 
+                    b.Property<DateTime?>("DatePaiement")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("EstPaye")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ModePaiement")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -215,13 +225,51 @@ namespace Clinique_VeterinaireApp.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<string>("Statut")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("VeterinaireId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("AnimalId");
 
                     b.HasIndex("ReceptionnisteId");
 
+                    b.HasIndex("VeterinaireId");
+
                     b.ToTable("RendezVous");
+                });
+
+            modelBuilder.Entity("Clinique_VeterinaireApp.Models.InventaireItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Nom")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Quantite")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Inventaire");
                 });
 
             modelBuilder.Entity("Clinique_VeterinaireApp.Models.Proprietaire", b =>
@@ -442,12 +490,20 @@ namespace Clinique_VeterinaireApp.Migrations
                     b.HasOne("Clinique_VeterinaireApp.Data.Models.ApplicationUser", "Receptionniste")
                         .WithMany()
                         .HasForeignKey("ReceptionnisteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Clinique_VeterinaireApp.Data.Models.ApplicationUser", "Veterinaire")
+                        .WithMany()
+                        .HasForeignKey("VeterinaireId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Animal");
 
                     b.Navigation("Receptionniste");
+
+                    b.Navigation("Veterinaire");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

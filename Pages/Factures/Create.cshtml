@@ -1,0 +1,33 @@
+﻿@page
+@model Clinique_VeterinaireApp.Pages.Factures.CreateModel
+@{
+    ViewData["Title"] = "Nouvelle Facture";
+}
+
+<h1>Nouvelle Facture</h1>
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="Facture.ClientId" class="form-label">Client</label>
+        <select asp-for="Facture.ClientId" class="form-select" asp-items="Model.ClientsSelectList"></select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Facture.Montant" class="form-label">Montant (€)</label>
+        <input asp-for="Facture.Montant" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Facture.Description" class="form-label">Description</label>
+        <textarea asp-for="Facture.Description" class="form-control"></textarea>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Facture.EstPaye" class="form-label">Payé ?</label>
+        <input asp-for="Facture.EstPaye" type="checkbox" class="form-check-input" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Facture.ModePaiement" class="form-label">Mode de paiement</label>
+        <input asp-for="Facture.ModePaiement" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-success">Enregistrer</button>
+    <a asp-page="/Factures/Index" class="btn btn-secondary">Annuler</a>
+</form>
+

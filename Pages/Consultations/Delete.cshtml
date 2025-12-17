@@ -1,0 +1,28 @@
+﻿@page "{id:int}"
+@model Clinique_VeterinaireApp.Pages.Consultations.DeleteModel
+
+<h2>Supprimer la consultation</h2>
+
+<div class="alert alert-danger">
+    Êtes-vous sûr de vouloir supprimer cette consultation ?
+</div>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <p><strong>Date :</strong> @Model.Consultation.DateConsultation.ToShortDateString()</p>
+        <p><strong>Diagnostic :</strong> @Model.Consultation.Diagnostic</p>
+        <p><strong>Traitement :</strong> @Model.Consultation.Traitement</p>
+    </div>
+</div>
+
+<form method="post">
+    <input type="hidden" asp-for="Consultation.Id" />
+    <button type="submit" class="btn btn-danger">Supprimer</button>
+
+    <a asp-page="/Animals/MedicalHistory"
+       asp-route-id="@Model.Consultation.AnimalId"
+       class="btn btn-secondary">
+        Annuler
+    </a>
+</form>
+

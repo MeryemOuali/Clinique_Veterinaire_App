@@ -1,0 +1,19 @@
+﻿@page "{id:int}"
+@model Clinique_VeterinaireApp.Pages.Factures.DetailsModel
+@{
+    ViewData["Title"] = "Détails Facture";
+}
+
+<h1>Détails Facture</h1>
+
+<div>
+    <p><strong>Client :</strong> @Model.Facture.Client.UserName</p>
+    <p><strong>Date :</strong> @Model.Facture.Date.ToShortDateString()</p>
+    <p><strong>Montant :</strong> @Model.Facture.Montant €</p>
+    <p><strong>Description :</strong> @Model.Facture.Description</p>
+    <p><strong>Payé :</strong> @(Model.Facture.EstPaye ? "Oui" : "Non")</p>
+    <p><strong>Mode paiement :</strong> @Model.Facture.ModePaiement</p>
+</div>
+
+<a asp-page="/Factures/Index" class="btn btn-secondary">Retour</a>
+

@@ -15,6 +15,6 @@
         <p><strong>Propriétaire :</strong> @Model.Animal.Proprietaire.Nom</p>
     </div>
 </div>
-
+<a asp-page="/Animals/MedicalHistory" asp-route-id="@Model.Animal.Id" class="btn btn-info me-2">📋 Historique médical</a>
 <a asp-page="/Animals/Index" class="btn btn-secondary">Retour à la liste</a>
 

@@ -1,0 +1,50 @@
+﻿@page "{id:int}"
+@model Clinique_VeterinaireApp.Pages.Animals.MedicalHistoryModel
+
+<h2>Historique médical</h2>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <h5>@Model.Animal.Nom</h5>
+        <p>
+            <strong>Propriétaire :</strong>
+            @Model.Animal.Proprietaire.Nom @Model.Animal.Proprietaire.Prenom
+        </p>
+    </div>
+</div>
+
+<a asp-page="/Consultations/Create"
+   asp-route-animalId="@Model.Animal.Id"
+   class="btn btn-success mb-3">
+    ➕ Nouvelle consultation
+</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Diagnostic</th>
+            <th>Traitement</th>
+            <th>Assistant</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model.Consultations)
+        {
+            <tr>
+                <td>@c.DateConsultation.ToShortDateString()</td>
+                <td>@c.Diagnostic</td>
+                <td>@c.Traitement</td>
+                <td>@c.Assistant?.UserName</td>
+                <td>
+                    <a asp-page="/Consultations/Edit" asp-route-id="@c.Id" class="btn btn-sm btn-warning">✏️ Modifier</a>
+                    <a asp-page="/Consultations/Delete" asp-route-id="@c.Id" class="btn btn-sm btn-danger">🗑️Supprimer</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<a asp-page="/RendezVous/Create" class="btn btn-success mb-3">➕ Nouveau rendez-vous</a>
+<a asp-page="/Animals/Index" class="btn btn-secondary">⬅ Retour</a>
+

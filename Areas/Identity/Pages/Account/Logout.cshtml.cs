@@ -1,19 +1,30 @@
 ﻿using Clinique_VeterinaireApp.Data.Models;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-public class LogoutModel : PageModel
+namespace Clinique_VeterinaireApp.Areas.Identity.Pages.Account
 {
-    private readonly SignInManager<ApplicationUser> _signInManager;
-
-    public LogoutModel(SignInManager<ApplicationUser> signInManager)
+    public class LogoutModel : PageModel
     {
-        _signInManager = signInManager;
-    }
+        private readonly SignInManager<ApplicationUser> _signInManager;
 
-    public async Task OnGet()
-    {
-        await _signInManager.SignOutAsync();
+        public LogoutModel(SignInManager<ApplicationUser> signInManager)
+        {
+            _signInManager = signInManager;
+        }
+
+        public void OnGet()
+        {
+            // Optionnel : tu peux afficher une confirmation avant logout
+        }
+
+        public async Task<IActionResult> OnPost(string returnUrl = null)
+        {
+            await _signInManager.SignOutAsync();
+            if (returnUrl != null)
+                return LocalRedirect(returnUrl);
+            return RedirectToPage("/Account/Login", new { area = "Identity" });
+        }
     }
 }
-

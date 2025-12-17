@@ -1,0 +1,31 @@
+﻿@page
+@model Clinique_VeterinaireApp.Pages.Consultations.CreateModel
+
+<h2>Nouvelle consultation</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="Consultation.AnimalId" />
+
+    <div class="mb-3">
+        <label asp-for="Consultation.DateConsultation"></label>
+        <input asp-for="Consultation.DateConsultation" type="date" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Consultation.Diagnostic"></label>
+        <textarea asp-for="Consultation.Diagnostic" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Consultation.Traitement"></label>
+        <textarea asp-for="Consultation.Traitement" class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+    <a asp-page="/Animals/MedicalHistory"
+       asp-route-id="@Model.Consultation.AnimalId"
+       class="btn btn-secondary">
+        Annuler
+    </a>
+</form>
+

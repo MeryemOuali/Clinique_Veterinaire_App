@@ -1,0 +1,33 @@
+﻿@page
+@model Clinique_VeterinaireApp.Pages.Consultations.IndexModel
+
+@{
+    ViewData["Title"] = "Historique médical";
+}
+
+<h1>📖 Historique médical</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Animal</th>
+            <th>Propriétaire</th>
+            <th>Date</th>
+            <th>Diagnostic</th>
+            <th>Traitement</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model.Consultations)
+        {
+            <tr>
+                <td>@c.Animal.Nom</td>
+                <td>@c.Animal.Proprietaire.Nom</td>
+                <td>@c.DateConsultation.ToShortDateString()</td>
+                <td>@c.Diagnostic</td>
+                <td>@c.Traitement</td>
+            </tr>
+        }
+    </tbody>
+</table>
+

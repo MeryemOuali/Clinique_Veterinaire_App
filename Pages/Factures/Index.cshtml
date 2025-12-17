@@ -1,0 +1,39 @@
+﻿@page
+@model Clinique_VeterinaireApp.Pages.Factures.IndexModel
+@{
+    ViewData["Title"] = "Factures";
+}
+
+<h1>Factures</h1>
+
+<a asp-page="/Factures/Create" class="btn btn-success mb-3">💳 Nouvelle Facture</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Client</th>
+            <th>Date</th>
+            <th>Montant</th>
+            <th>Payé</th>
+            <th>Mode paiement</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var f in Model.Factures)
+        {
+            <tr>
+                <td>@f.Client.UserName</td>
+                <td>@f.Date.ToShortDateString()</td>
+                <td>@f.Montant €</td>
+                <td>@(f.EstPaye ? "Oui" : "Non")</td>
+                <td>@f.ModePaiement</td>
+                <td>
+                    <a asp-page="/Factures/Details" asp-route-id="@f.Id" class="btn btn-info btn-sm">Voir</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
