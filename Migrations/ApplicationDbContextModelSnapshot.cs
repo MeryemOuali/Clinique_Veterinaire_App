@@ -207,6 +207,34 @@ namespace Clinique_VeterinaireApp.Migrations
                     b.ToTable("Factures");
                 });
 
+            modelBuilder.Entity("Clinique_VeterinaireApp.Data.Models.Log", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Details")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Logs");
+                });
+
             modelBuilder.Entity("Clinique_VeterinaireApp.Data.Models.RendezVous", b =>
                 {
                     b.Property<int>("Id")
@@ -222,7 +250,6 @@ namespace Clinique_VeterinaireApp.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("ReceptionnisteId")
-                        .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Statut")
@@ -242,6 +269,27 @@ namespace Clinique_VeterinaireApp.Migrations
                     b.HasIndex("VeterinaireId");
 
                     b.ToTable("RendezVous");
+                });
+
+            modelBuilder.Entity("Clinique_VeterinaireApp.Data.Models.Setting", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Key")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Value")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Settings");
                 });
 
             modelBuilder.Entity("Clinique_VeterinaireApp.Models.InventaireItem", b =>
@@ -296,7 +344,13 @@ namespace Clinique_VeterinaireApp.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Proprietaires");
                 });
@@ -489,9 +543,7 @@ namespace Clinique_VeterinaireApp.Migrations
 
                     b.HasOne("Clinique_VeterinaireApp.Data.Models.ApplicationUser", "Receptionniste")
                         .WithMany()
-                        .HasForeignKey("ReceptionnisteId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("ReceptionnisteId");
 
                     b.HasOne("Clinique_VeterinaireApp.Data.Models.ApplicationUser", "Veterinaire")
                         .WithMany()
@@ -504,6 +556,17 @@ namespace Clinique_VeterinaireApp.Migrations
                     b.Navigation("Receptionniste");
 
                     b.Navigation("Veterinaire");
+                });
+
+            modelBuilder.Entity("Clinique_VeterinaireApp.Models.Proprietaire", b =>
+                {
+                    b.HasOne("Clinique_VeterinaireApp.Data.Models.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

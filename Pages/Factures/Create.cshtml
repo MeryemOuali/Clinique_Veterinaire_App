@@ -1,33 +1,67 @@
 ﻿@page
 @model Clinique_VeterinaireApp.Pages.Factures.CreateModel
 @{
-    ViewData["Title"] = "Nouvelle Facture";
+    ViewData["Title"] = "Créer une facture";
+    Layout = "_Layout";
 }
 
-<h1>Nouvelle Facture</h1>
+<h2 class="mb-4 text-primary">🧾 Créer une facture</h2>
 
-<form method="post">
-    <div class="mb-3">
-        <label asp-for="Facture.ClientId" class="form-label">Client</label>
-        <select asp-for="Facture.ClientId" class="form-select" asp-items="Model.ClientsSelectList"></select>
-    </div>
-    <div class="mb-3">
-        <label asp-for="Facture.Montant" class="form-label">Montant (€)</label>
-        <input asp-for="Facture.Montant" class="form-control" />
-    </div>
-    <div class="mb-3">
-        <label asp-for="Facture.Description" class="form-label">Description</label>
-        <textarea asp-for="Facture.Description" class="form-control"></textarea>
-    </div>
-    <div class="mb-3">
-        <label asp-for="Facture.EstPaye" class="form-label">Payé ?</label>
-        <input asp-for="Facture.EstPaye" type="checkbox" class="form-check-input" />
-    </div>
-    <div class="mb-3">
-        <label asp-for="Facture.ModePaiement" class="form-label">Mode de paiement</label>
-        <input asp-for="Facture.ModePaiement" class="form-control" />
-    </div>
-    <button type="submit" class="btn btn-success">Enregistrer</button>
-    <a asp-page="/Factures/Index" class="btn btn-secondary">Annuler</a>
-</form>
+<div class="card shadow-sm p-4 mx-auto" style="max-width: 600px; background-color: #f8f9fa;">
+    <form method="post">
+        <!-- Client -->
+        <div class="mb-3">
+            <label asp-for="Facture.ClientId" class="form-label fw-bold"></label>
+            <select asp-for="Facture.ClientId" class="form-select form-select-lg" asp-items="Model.ClientsSelectList">
+                <option value="">-- Sélectionnez un client --</option>
+            </select>
+            <span asp-validation-for="Facture.ClientId" class="text-danger"></span>
+        </div>
 
+        <!-- Montant -->
+        <div class="mb-3">
+            <label asp-for="Facture.Montant" class="form-label fw-bold"></label>
+            <input asp-for="Facture.Montant" class="form-control form-control-lg" placeholder="0.00" />
+            <span asp-validation-for="Facture.Montant" class="text-danger"></span>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-3">
+            <label asp-for="Facture.Description" class="form-label fw-bold"></label>
+            <textarea asp-for="Facture.Description" class="form-control form-control-lg" placeholder="Description (optionnel)"></textarea>
+            <span asp-validation-for="Facture.Description" class="text-danger"></span>
+        </div>
+
+        <!-- Mode de paiement -->
+        <div class="mb-3">
+            <label asp-for="Facture.ModePaiement" class="form-label fw-bold"></label>
+            <select asp-for="Facture.ModePaiement" class="form-select form-select-lg">
+                <option value="">-- Sélectionnez un mode de paiement --</option>
+                <option value="Espèces">Espèces</option>
+                <option value="Carte Bancaire">Carte Bancaire</option>
+                <option value="Chèque">Chèque</option>
+            </select>
+            <span asp-validation-for="Facture.ModePaiement" class="text-danger"></span>
+        </div>
+
+        <!-- Est payé -->
+        <div class="form-check mb-3">
+            <input asp-for="Facture.EstPaye" class="form-check-input" />
+            <label asp-for="Facture.EstPaye" class="form-check-label">Facture payée</label>
+        </div>
+
+        <!-- Boutons -->
+        <div class="d-flex justify-content-end mt-4">
+            <button type="submit" class="btn btn-success btn-lg me-2">
+                💾 Créer
+            </button>
+            <a asp-page="/Factures/Index" class="btn btn-secondary btn-lg">
+                ↩️ Annuler
+            </a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

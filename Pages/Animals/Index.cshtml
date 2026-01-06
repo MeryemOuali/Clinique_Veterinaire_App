@@ -2,39 +2,104 @@
 @model Clinique_VeterinaireApp.Pages.Animals.IndexModel
 @{
     ViewData["Title"] = "Liste des animaux";
+    Layout = "_Layout";
 }
 
-<h2>Animaux</h2>
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>🐾 Animaux</h2>
+        <a asp-page="/Animals/Create" class="btn btn-primary">
+            ➕ Ajouter un animal
+        </a>
+    </div>
 
-<a asp-page="/Animals/Create" class="btn btn-primary mb-3">Ajouter un animal</a>
+    <div class="card shadow-sm rounded-4">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Nom</th>
+                        <th>Espèce</th>
+                        <th>Race</th>
+                        <th>Date de naissance</th>
+                        <th>Propriétaire</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var animal in Model.Animaux)
+                    {
+                        <tr>
+                            <td>@animal.Nom</td>
+                            <td>@animal.Espece</td>
+                            <td>@animal.Race</td>
+                            <td>@animal.DateNaissance.ToShortDateString()</td>
+                            <td>@animal.Proprietaire.Nom</td>
+                            <td class="text-center">
+                                <a asp-page="/Animals/Details" asp-route-id="@animal.Id" class="btn btn-info btn-sm me-1">
+                                    📋 Détails
+                                </a>
+                                <a asp-page="/Animals/Edit" asp-route-id="@animal.Id" class="btn btn-warning btn-sm me-1">
+                                    ✏️ Editer
+                                </a>
+                                <a asp-page="/Animals/Delete" asp-route-id="@animal.Id" class="btn btn-danger btn-sm">
+                                    🗑️ Supprimer
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
 
-<table class="table table-bordered">
-    <thead>
-        <tr>
-            <th>Nom</th>
-            <th>Espèce</th>
-            <th>Race</th>
-            <th>Date de naissance</th>
-            <th>Propriétaire</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var animal in Model.Animaux)
-        {
-            <tr>
-                <td>@animal.Nom</td>
-                <td>@animal.Espece</td>
-                <td>@animal.Race</td>
-                <td>@animal.DateNaissance.ToShortDateString()</td>
-                <td>@animal.Proprietaire.Nom</td>
-                <td>
-                    <a asp-page="/Animals/Details" asp-route-id="@animal.Id" class="btn btn-info btn-sm">Détails</a>
-                    <a asp-page="/Animals/Edit" asp-route-id="@animal.Id" class="btn btn-warning btn-sm">Editer</a>
-                    <a asp-page="/Animals/Delete" asp-route-id="@animal.Id" class="btn btn-danger btn-sm">Supprimer</a>
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+<style>
+    .card {
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #f1f5f9;
+        transition: background-color 0.2s ease;
+    }
+
+    th, td {
+        vertical-align: middle !important;
+    }
+
+    .btn-sm {
+        min-width: 75px;
+        font-weight: 500;
+    }
+
+    .btn-info {
+        transition: all 0.3s ease;
+    }
+
+    .btn-info:hover {
+        background-color: #0b5ed7;
+        transform: translateY(-1px);
+    }
+
+    .btn-warning {
+        transition: all 0.3s ease;
+    }
+
+    .btn-warning:hover {
+        background-color: #e0a800;
+        transform: translateY(-1px);
+    }
+
+    .btn-danger {
+        transition: all 0.3s ease;
+    }
+
+    .btn-danger:hover {
+        background-color: #dc3545;
+        transform: translateY(-1px);
+    }
+</style>
+
 

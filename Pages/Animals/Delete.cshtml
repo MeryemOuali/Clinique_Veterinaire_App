@@ -2,18 +2,70 @@
 @model Clinique_VeterinaireApp.Pages.Animals.DeleteModel
 @{
     ViewData["Title"] = "Supprimer un animal";
+    Layout = "_Layout";
 }
 
-<h2>Supprimer un animal</h2>
+<div class="container mt-5" style="max-width: 600px;">
+    <div class="card shadow-sm rounded-4 border border-danger">
+        <div class="card-header bg-danger text-white">
+            <h4 class="mb-0">⚠️ Supprimer un animal</h4>
+        </div>
+        <div class="card-body">
+            <p class="lead">
+                Êtes-vous sûr(e) de vouloir supprimer l’animal
+                <strong>@Model.Animal.Nom</strong> ?
+            </p>
+            <p class="text-muted">
+                Cette action est <strong>irréversible</strong>.
+            </p>
 
-<div class="alert alert-danger">
-    <h4>Attention !</h4>
-    <p>Voulez-vous vraiment supprimer l’animal <strong>@Model.Animal.Nom</strong> ?</p>
+            <div class="d-flex justify-content-end gap-2 mt-4">
+                <form method="post" class="m-0">
+                    <input type="hidden" asp-for="Animal.Id" />
+                    <button type="submit" class="btn btn-danger">Supprimer</button>
+                </form>
+                <a asp-page="/Animals/Index" class="btn btn-secondary">Annuler</a>
+            </div>
+        </div>
+    </div>
 </div>
 
-<form method="post">
-    <input type="hidden" asp-for="Animal.Id" />
+<style>
+    .card {
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
 
-    <button type="submit" class="btn btn-danger">Supprimer</button>
-    <a asp-page="/Animals/Index" class="btn btn-secondary">Annuler</a>
-</form>
+    .card-header {
+        font-size: 1.25rem;
+        font-weight: 600;
+    }
+
+    .lead {
+        font-size: 1.1rem;
+    }
+
+    .btn-danger, .btn-secondary {
+        min-width: 120px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+        .btn-danger:hover {
+            background-color: #b02a37;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary:hover {
+            background-color: #5c636a;
+            transform: translateY(-2px);
+        }
+
+    .text-muted {
+        font-size: 0.95rem;
+    }
+</style>
+
+
+
+

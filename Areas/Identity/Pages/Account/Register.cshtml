@@ -1,19 +1,55 @@
 ﻿@page
 @model RegisterModel
 @{
+    Layout = "LoginLayout"; // Layout sans navbar
+}
+@{
     ViewData["Title"] = "Créer un compte";
 }
 
-<h2>Créer un compte</h2>
+<!-- Page centrée -->
+<div class="d-flex justify-content-center align-items-center vh-100 bg-light">
+    <div class="card shadow-sm p-4" style="width: 100%; max-width: 400px; border-radius: 12px;">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">🐾 Clinique Vétérinaire</h2>
+            <h5 class="text-muted">Créer un compte</h5>
+        </div>
 
-<form method="post">
-    <input asp-for="Input.Nom" class="form-control mb-2" placeholder="Nom" />
-    <input asp-for="Input.Prenom" class="form-control mb-2" placeholder="Prénom" />
-    <input asp-for="Input.Email" class="form-control mb-2" placeholder="Email" />
-    <input asp-for="Input.Password" type="password" class="form-control mb-2" placeholder="Mot de passe" />
-    <input asp-for="Input.ConfirmPassword" type="password" class="form-control mb-2" placeholder="Confirmer mot de passe" />
+        <form method="post">
+            <div class="mb-3">
+                <input asp-for="Input.Nom" class="form-control" placeholder="Nom" />
+                <span asp-validation-for="Input.Nom" class="text-danger small"></span>
+            </div>
 
-    <button type="submit" class="btn btn-success">S'inscrire</button>
-</form>
+            <div class="mb-3">
+                <input asp-for="Input.Prenom" class="form-control" placeholder="Prénom" />
+                <span asp-validation-for="Input.Prenom" class="text-danger small"></span>
+            </div>
 
-<div asp-validation-summary="All" class="text-danger"></div>
+            <div class="mb-3">
+                <input asp-for="Input.Email" class="form-control" placeholder="Email" />
+                <span asp-validation-for="Input.Email" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <input asp-for="Input.Password" type="password" class="form-control" placeholder="Mot de passe" />
+                <span asp-validation-for="Input.Password" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <input asp-for="Input.ConfirmPassword" type="password" class="form-control" placeholder="Confirmer mot de passe" />
+                <span asp-validation-for="Input.ConfirmPassword" class="text-danger small"></span>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">S'inscrire</button>
+        </form>
+
+        <div class="text-center mt-3">
+            <span class="text-muted">Vous avez déjà un compte ? </span>
+            <a asp-page="/Account/Login" class="text-primary fw-bold">Se connecter</a>
+        </div>
+
+        <div asp-validation-summary="All" class="text-danger mt-2 text-center"></div>
+    </div>
+</div>
+

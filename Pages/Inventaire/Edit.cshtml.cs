@@ -1,9 +1,8 @@
-using Clinique_VeterinaireApp.Data;
+﻿using Clinique_VeterinaireApp.Data;
 using Clinique_VeterinaireApp.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.EntityFrameworkCore;
 
 namespace Clinique_VeterinaireApp.Pages.Inventaire
 {
@@ -11,7 +10,11 @@ namespace Clinique_VeterinaireApp.Pages.Inventaire
     public class EditModel : PageModel
     {
         private readonly ApplicationDbContext _context;
-        public EditModel(ApplicationDbContext context) => _context = context;
+
+        public EditModel(ApplicationDbContext context)
+        {
+            _context = context;
+        }
 
         [BindProperty]
         public InventaireItem Item { get; set; }
@@ -19,15 +22,33 @@ namespace Clinique_VeterinaireApp.Pages.Inventaire
         public async Task<IActionResult> OnGetAsync(int id)
         {
             Item = await _context.Inventaire.FindAsync(id);
-            if (Item == null) return NotFound();
+
+            if (Item == null)
+                return NotFound();
+
             return Page();
         }
 
         public async Task<IActionResult> OnPostAsync()
         {
-            if (!ModelState.IsValid) return Page();
+            if (!ModelState.IsValid)
+                return Page();
 
-            _context.Attach(Item).State = EntityState.Modified;
+            // ✅ Charger l'entité EXISTANTE
+            var itemFromDb = await _context.Inventaire.FindAsync(Item.Id);
+
+            if (itemFromDb == null)
+                return NotFound();
+
+            // ✅ Mise à jour DES CHAMPS UNIQUEMENT
+            itemFromDb.Nom = Item.Nom;
+            itemFromDb.Type = Item.Type;
+            itemFromDb.Quantite = Item.Quantite;
+            itemFromDb.Description = Item.Description;
+
+            // ❌ PAS DE Attach
+            // ❌ PAS DE EntityState.Modified
+
             await _context.SaveChangesAsync();
 
             return RedirectToPage("Index");

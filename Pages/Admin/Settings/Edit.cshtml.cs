@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace Clinique_VeterinaireApp.Pages.Inventory
+namespace Clinique_VeterinaireApp.Pages.Admin.Settings
 {
-    public class DetailsModel : PageModel
+    public class EditModel : PageModel
     {
         public void OnGet()
         {

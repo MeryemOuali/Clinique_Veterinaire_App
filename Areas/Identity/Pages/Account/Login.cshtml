@@ -1,28 +1,47 @@
 ﻿@page
 @model LoginModel
 @{
+    Layout = "LoginLayout"; // Layout sans navbar
+}
+@{
     ViewData["Title"] = "Connexion";
 }
 
-<h2>Connexion</h2>
+<!-- Page centrée -->
+<div class="d-flex justify-content-center align-items-center vh-100 bg-light">
+    <div class="card shadow-sm p-4" style="width: 100%; max-width: 400px; border-radius: 12px;">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">🐾 Clinique Vétérinaire</h2>
+            <h5 class="text-muted">Connexion</h5>
+        </div>
 
-<form method="post">
-    <div class="form-group">
-        <label>Email</label>
-        <input asp-for="Input.Email" class="form-control" />
+        <form method="post">
+            <div class="mb-3">
+                <label asp-for="Input.Email" class="form-label">Email</label>
+                <input asp-for="Input.Email" class="form-control" placeholder="exemple@email.com" />
+                <span asp-validation-for="Input.Email" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.Password" class="form-label">Mot de passe</label>
+                <input asp-for="Input.Password" type="password" class="form-control" placeholder="••••••••" />
+                <span asp-validation-for="Input.Password" class="text-danger small"></span>
+            </div>
+
+            <div class="form-check mb-3">
+                <input asp-for="Input.RememberMe" class="form-check-input" id="rememberMeCheck" />
+                <label asp-for="Input.RememberMe" class="form-check-label" for="rememberMeCheck">Se souvenir de moi</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Se connecter</button>
+        </form>
+
+        <div class="text-center mt-3">
+            <span class="text-muted">Pas encore de compte ? </span>
+            <a asp-page="/Account/Register" class="text-primary fw-bold">Créer un compte</a>
+        </div>
+
+        <div asp-validation-summary="All" class="text-danger mt-2 text-center"></div>
     </div>
+</div>
 
-    <div class="form-group">
-        <label>Mot de passe</label>
-        <input asp-for="Input.Password" type="password" class="form-control" />
-    </div>
-
-    <div class="form-check">
-        <input asp-for="Input.RememberMe" class="form-check-input" />
-        <label class="form-check-label">Se souvenir de moi</label>
-    </div>
-
-    <button type="submit" class="btn btn-primary mt-3">Se connecter</button>
-</form>
-
-<div asp-validation-summary="All" class="text-danger"></div>

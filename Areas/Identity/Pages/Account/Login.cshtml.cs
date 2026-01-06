@@ -31,23 +31,28 @@ public class LoginModel : PageModel
         if (!ModelState.IsValid)
             return Page();
 
-        var result = await _signInManager.PasswordSignInAsync(
-            Input.Email,
-            Input.Password,
-            Input.RememberMe,
-            false);
+        var user = await _userManager.FindByEmailAsync(Input.Email);
 
-        if (!result.Succeeded)
+        if (user == null)
         {
-            ModelState.AddModelError(string.Empty, "Connexion échouée");
+            ModelState.AddModelError(string.Empty, "Email ou mot de passe incorrect.");
             return Page();
         }
 
-        // 🔹 Récupérer l'utilisateur et ses rôles
-        var user = await _userManager.FindByEmailAsync(Input.Email);
+        var result = await _signInManager.PasswordSignInAsync(
+            user,
+            Input.Password,
+            Input.RememberMe,
+            lockoutOnFailure: false);
+
+        if (!result.Succeeded)
+        {
+            ModelState.AddModelError(string.Empty, "Email ou mot de passe incorrect.");
+            return Page();
+        }
+
         var roles = await _userManager.GetRolesAsync(user);
 
-        // 🔹 Redirection selon rôle
         if (roles.Contains("Administrateur"))
             return RedirectToPage("/Admin/Dashboard/Index");
 
@@ -55,9 +60,10 @@ public class LoginModel : PageModel
             return RedirectToPage("/Assistant/Dashboard/Index");
 
         if (roles.Contains("Receptionniste"))
-            return RedirectToPage("/RendezVous/Index");
-
-        return RedirectToPage("/Index"); // Client
+            return RedirectToPage("/Receptionniste/Dashboard/Index");
+        if (roles.Contains("Client"))
+            return RedirectToPage("/Client/Dashboard/Index");
+        return RedirectToPage("/Index");
     }
 }
 

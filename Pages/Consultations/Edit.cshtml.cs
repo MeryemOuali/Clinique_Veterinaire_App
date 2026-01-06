@@ -1,6 +1,5 @@
-using Clinique_VeterinaireApp.Data;
+﻿using Clinique_VeterinaireApp.Data;
 using Clinique_VeterinaireApp.Data.Models;
-using Clinique_VeterinaireApp.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -24,7 +23,7 @@ namespace Clinique_VeterinaireApp.Pages.Consultations
         public async Task<IActionResult> OnGetAsync(int id)
         {
             Consultation = await _context.Consultations
-                .Include(c => c.Animal)
+                .AsNoTracking()
                 .FirstOrDefaultAsync(c => c.Id == id);
 
             if (Consultation == null)
@@ -38,12 +37,28 @@ namespace Clinique_VeterinaireApp.Pages.Consultations
             if (!ModelState.IsValid)
                 return Page();
 
-            _context.Attach(Consultation).State = EntityState.Modified;
+            // 🔹 Récupérer la consultation existante
+            var consultationFromDb = await _context.Consultations
+                .FirstOrDefaultAsync(c => c.Id == Consultation.Id);
+
+            if (consultationFromDb == null)
+                return NotFound();
+
+            // 🔹 Mettre à jour UNIQUEMENT les champs modifiables
+            consultationFromDb.DateConsultation = Consultation.DateConsultation;
+            consultationFromDb.Diagnostic = Consultation.Diagnostic;
+            consultationFromDb.Traitement = Consultation.Traitement;
+
+            // ⚠️ ON NE TOUCHE PAS :
+            // consultationFromDb.AssistantId
+            // consultationFromDb.AnimalId
+
             await _context.SaveChangesAsync();
 
             return RedirectToPage("/Animals/MedicalHistory",
-                new { id = Consultation.AnimalId });
+                new { id = consultationFromDb.AnimalId });
         }
     }
 }
+
 

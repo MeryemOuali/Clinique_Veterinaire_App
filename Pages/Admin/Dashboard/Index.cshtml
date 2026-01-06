@@ -1,6 +1,8 @@
 ﻿@page
 @model Clinique_VeterinaireApp.Pages.Admin.DashboardModel
-
+@{
+    Layout = "_Layout";
+  }
 @{
     ViewData["Title"] = "Dashboard Administrateur";
 }
@@ -29,6 +31,9 @@
             <div class="card-body text-center">
                 <h5 class="card-title">🐾 Animaux</h5>
                 <p class="card-text">Gestion des animaux et des propriétaires</p>
+                <p class="text-muted mb-1">
+                    Total : <strong>@Model.TotalAnimaux</strong>
+                </p>
                 <a asp-page="/Animals/Index" class="btn btn-primary">Accéder</a>
             </div>
         </div>
@@ -40,17 +45,35 @@
             <div class="card-body text-center">
                 <h5 class="card-title">📅 Rendez-vous</h5>
                 <p class="card-text">Planification et suivi des rendez-vous</p>
+                <p class="text-muted mb-1">
+                    Total : <strong>@Model.TotalRendezVous</strong>
+                </p>
                 <a asp-page="/RendezVous/Index" class="btn btn-success">Accéder</a>
             </div>
         </div>
     </div>
-
+    <!-- Propriétaires -->
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">🧑‍🤝‍🧑 Propriétaires</h5>
+                <p class="card-text">Ajouter, modifier et supprimer des propriétaires</p>
+                <p class="text-muted mb-1">
+                    Total : <strong>@Model.TotalProprietaires</strong>
+                </p>
+                <a asp-page="/Propriétaire/Index" class="btn btn-primary">Accéder</a>
+            </div>
+        </div>
+    </div>
     <!-- Facturation -->
     <div class="col-md-4 mb-3">
         <div class="card shadow-sm h-100">
             <div class="card-body text-center">
                 <h5 class="card-title">🧾 Facturation</h5>
                 <p class="card-text">Gestion des factures et paiements</p>
+                <p class="text-muted mb-1">
+                    Total : <strong>@Model.TotalFactures</strong>
+                </p>
                 <a asp-page="/Factures/Index" class="btn btn-warning">Accéder</a>
             </div>
         </div>
@@ -62,15 +85,35 @@
             <div class="card-body text-center">
                 <h5 class="card-title">📦 Inventaire</h5>
                 <p class="card-text">Suivi des médicaments et matériels</p>
+                <p class="text-muted mb-1">
+                    Total : <strong>@Model.TotalInventaire</strong>
+                </p>
                 <a asp-page="/Inventaire/Index" class="btn btn-info">
                     📦 Inventaire
                 </a>
             </div>
         </div>
     </div>
+    <!-- Consultations -->
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">🩺 Consultations</h5>
+                <p class="card-text">
+                    Suivi médical et historique des consultations
+                </p>
+                <p class="text-muted mb-1">
+                    Total : <strong>@Model.TotalConsultations</strong>
+                </p>
+                <a asp-page="/Consultations/Index" class="btn btn-danger">
+                    Accéder
+                </a>
+            </div>
+        </div>
+    </div>
 
     <!-- Paramètres -->
-    <div class="col-md-4 mb-3">
+    <!--<div class="col-md-4 mb-3">
         <div class="card shadow-sm h-100">
             <div class="card-body text-center">
                 <h5 class="card-title">⚙️ Paramètres</h5>
@@ -78,10 +121,10 @@
                 <a asp-page="/Admin/Settings/Index" class="btn btn-secondary">Accéder</a>
             </div>
         </div>
-    </div>
+    </div>-->
 
     <!-- Journaux -->
-    <div class="col-md-4 mb-3">
+    <!--<div class="col-md-4 mb-3">
         <div class="card shadow-sm h-100">
             <div class="card-body text-center">
                 <h5 class="card-title">📊 Journaux</h5>
@@ -89,7 +132,7 @@
                 <a asp-page="/Admin/Logs/Index" class="btn btn-dark">Accéder</a>
             </div>
         </div>
-    </div>
+    </div>-->
 
     
 
@@ -98,10 +141,10 @@
 <hr />
 
 <!-- Déconnexion -->
-<form method="post" asp-area="Identity" asp-page="/Account/Logout">
+<!--<form method="post" asp-area="Identity" asp-page="/Account/Logout">
     <button type="submit" class="btn btn-danger">
         🔒 Se déconnecter
     </button>
-</form>
+</form>-->
 
 

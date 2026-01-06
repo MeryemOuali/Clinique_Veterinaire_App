@@ -1,0 +1,90 @@
+﻿@page
+@model Clinique_VeterinaireApp.Pages.Client.Dashboard.DashboardModel
+@{
+    Layout = "_Layout";
+}
+@{
+    ViewData["Title"] = "Espace Client";
+}
+
+<h1 class="mb-3">🐾 Espace Client</h1>
+<p class="text-muted">Gestion de vos animaux et rendez-vous</p>
+
+<hr />
+
+<div class="row">
+
+    <!-- MES ANIMAUX -->
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title">🐶 Mes animaux</h5>
+                <p class="card-text">Consulter et ajouter vos animaux</p>
+                <a asp-page="/Animals/Index" class="btn btn-primary">
+                    Accéder
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- RENDEZ-VOUS -->
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title">📅 Rendez-vous</h5>
+                <p class="card-text">Prendre et consulter vos rendez-vous</p>
+                <br />
+                <a asp-page="/RendezVous/Index" class="btn btn-outline-success">
+                    Mes RDV
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- HISTORIQUE -->
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title">📖 Historique médical</h5>
+                <p class="card-text">Consultations de vos animaux</p>
+                <a asp-page="/Consultations/Index" class="btn btn-info">
+                    Consulter
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<hr />
+
+<div class="row">
+
+    <!-- PROFIL -->
+    <div class="col-md-6 mb-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title">👤 Mon profil</h5>
+                <p class="card-text">Consulter vos informations</p>
+                <a asp-page="/Client/Profile/Index" class="btn btn-secondary">
+                    Consulter
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- DECONNEXION -->
+    <div class="col-md-6 mb-3">
+        <div class="card h-100 shadow-sm border-danger">
+            <div class="card-body text-center">
+                <h5 class="card-title text-danger">🔒 Déconnexion</h5>
+                <a asp-area="Identity"
+                   asp-page="/Account/Login"
+                   class="btn btn-danger">
+                    Se déconnecter
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>

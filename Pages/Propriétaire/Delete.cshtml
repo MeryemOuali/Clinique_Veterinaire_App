@@ -1,0 +1,37 @@
+﻿@page
+@model Clinique_VeterinaireApp.Pages.Proprietaires.DeleteModel
+@{
+    ViewData["Title"] = "Supprimer un propriétaire";
+}
+@{
+    Layout = "_Layout";
+}
+
+<h2 class="mb-4 text-danger">🗑️ Supprimer le propriétaire</h2>
+
+<div class="card shadow-sm p-4 mx-auto" style="max-width: 600px; background-color: #f8f9fa;">
+    <h5 class="mb-4">Êtes-vous sûr de vouloir supprimer ce propriétaire ?</h5>
+
+    <dl class="row mb-4">
+        <dt class="col-sm-4 fw-bold">Nom</dt>
+        <dd class="col-sm-8">@Model.Proprietaire.Nom</dd>
+
+        <dt class="col-sm-4 fw-bold">Prénom</dt>
+        <dd class="col-sm-8">@Model.Proprietaire.Prenom</dd>
+
+        <dt class="col-sm-4 fw-bold">Email</dt>
+        <dd class="col-sm-8">@Model.Proprietaire.Email</dd>
+
+        <dt class="col-sm-4 fw-bold">Téléphone</dt>
+        <dd class="col-sm-8">@Model.Proprietaire.Telephone</dd>
+    </dl>
+
+    <form method="post" class="d-flex justify-content-end">
+        <button type="submit" class="btn btn-danger btn-lg me-2">
+            Supprimer
+        </button>
+        <a asp-page="Index" class="btn btn-secondary btn-lg">
+            Annuler
+        </a>
+    </form>
+</div>

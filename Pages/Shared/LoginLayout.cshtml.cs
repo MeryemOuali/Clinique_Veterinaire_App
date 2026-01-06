@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace Clinique_VeterinaireApp.Pages.Inventory
+namespace Clinique_VeterinaireApp.Pages.Shared
 {
-    public class EditModel : PageModel
+    public class LoginLayoutModel : PageModel
     {
         public void OnGet()
         {

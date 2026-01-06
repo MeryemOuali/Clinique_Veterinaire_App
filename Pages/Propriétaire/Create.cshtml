@@ -1,0 +1,50 @@
+﻿@page
+@model Clinique_VeterinaireApp.Pages.Proprietaires.AddModel
+@{
+    ViewData["Title"] = "Ajouter un propriétaire";
+    Layout = "_Layout";
+}
+
+<h2 class="mb-4 text-primary">➕ Ajouter un propriétaire</h2>
+
+<div class="card shadow-sm p-4 mx-auto" style="max-width: 600px; background-color: #f8f9fa;">
+    <form method="post">
+        <div class="mb-3">
+            <label asp-for="Proprietaire.Nom" class="form-label fw-bold"></label>
+            <input asp-for="Proprietaire.Nom" class="form-control form-control-lg" placeholder="Entrez le nom" />
+            <span asp-validation-for="Proprietaire.Nom" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Proprietaire.Prenom" class="form-label fw-bold"></label>
+            <input asp-for="Proprietaire.Prenom" class="form-control form-control-lg" placeholder="Entrez le prénom" />
+            <span asp-validation-for="Proprietaire.Prenom" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Proprietaire.Email" class="form-label fw-bold"></label>
+            <input asp-for="Proprietaire.Email" class="form-control form-control-lg" placeholder="exemple@email.com" />
+            <span asp-validation-for="Proprietaire.Email" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Proprietaire.Telephone" class="form-label fw-bold"></label>
+            <input asp-for="Proprietaire.Telephone" class="form-control form-control-lg" placeholder="0600000000" />
+            <span asp-validation-for="Proprietaire.Telephone" class="text-danger"></span>
+        </div>
+
+        <div class="d-flex justify-content-end mt-4">
+            <button type="submit" class="btn btn-success btn-lg me-2">
+                💾 Ajouter
+            </button>
+            <a asp-page="Index" class="btn btn-secondary btn-lg">
+                ↩️ Annuler
+            </a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

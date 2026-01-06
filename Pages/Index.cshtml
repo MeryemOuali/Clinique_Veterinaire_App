@@ -1,0 +1,55 @@
+﻿@page
+@model IndexModel
+@{
+    Layout = null; // PAS de navbar
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Clinique Vétérinaire</title>
+
+    <meta http-equiv="refresh" content="3;url=/Identity/Account/Login" />
+
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #f8f9fa;
+            font-family: Arial;
+        }
+
+        .loader {
+            border: 6px solid #e3e3e3;
+            border-top: 6px solid #28a745;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+        }
+
+        @@keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        h2 {
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div>
+        <div class="loader"></div>
+        <h2>Clinique Vétérinaire</h2>
+        <p style="text-align:center">Chargement...</p>
+    </div>
+
+</body>
+</html>
+

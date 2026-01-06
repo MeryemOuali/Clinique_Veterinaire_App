@@ -31,10 +31,6 @@
 
   <ItemGroup>
     <Folder Include="Data\Models\Services\" />
-    <Folder Include="Pages\Admin\Logs\" />
-    <Folder Include="Pages\Admin\Settings\" />
-    <Folder Include="Pages\Profile\" />
-    <Folder Include="Pages\Reception\" />
   </ItemGroup>
 
   <ItemGroup>

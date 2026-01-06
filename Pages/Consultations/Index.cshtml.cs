@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Clinique_VeterinaireApp.Pages.Consultations
 {
-    [Authorize(Roles = "Administrateur,Assistant")]
+    [Authorize(Roles = "Administrateur,Assistant,Client")]
     public class IndexModel : PageModel
     {
         private readonly ApplicationDbContext _context;

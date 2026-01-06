@@ -1,5 +1,7 @@
 ﻿using Clinique_VeterinaireApp.Models;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 public class Animal
 {
@@ -13,10 +15,15 @@ public class Animal
 
     public string Race { get; set; }
 
+    [Required]
     [DataType(DataType.Date)]
     public DateTime DateNaissance { get; set; }
 
-    // Clé étrangère vers le propriétaire
+    // Clé étrangère (OBLIGATOIRE)
+    [Required]
     public int ProprietaireId { get; set; }
+
+    // Navigation (NON requise dans le formulaire)
+    [ValidateNever]
     public Proprietaire Proprietaire { get; set; }
 }

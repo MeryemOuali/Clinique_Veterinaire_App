@@ -1,13 +1,13 @@
-using Clinique_VeterinaireApp.Data;
+﻿using Clinique_VeterinaireApp.Data;
 using Clinique_VeterinaireApp.Data.Models;
 using Clinique_VeterinaireApp.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Rv = Clinique_VeterinaireApp.Data.Models.RendezVous;
-
 namespace Clinique_VeterinaireApp.Pages.RendezVous
 {
     [Authorize(Roles = "Administrateur,Receptionniste")]
@@ -23,46 +23,65 @@ namespace Clinique_VeterinaireApp.Pages.RendezVous
         }
 
         [BindProperty]
-        public Rv RendezVous { get; set; }
+        public Rv RendezVous { get; set; } = new();
 
-        public IList<Animal> Animaux { get; set; }
-        public IList<ApplicationUser> Veterinaires { get; set; }
+        public SelectList AnimauxSelectList { get; set; }
+        public SelectList VeterinairesSelectList { get; set; }
 
+        // 🔹 GET
         public async Task<IActionResult> OnGetAsync()
         {
-            // Liste des animaux pour le dropdown
-            Animaux = await _context.Animals
-                .Include(a => a.Proprietaire)
-                .ToListAsync();
+            var animaux = await _context.Animals.Include(a => a.Proprietaire).ToListAsync();
+            AnimauxSelectList = new SelectList(animaux, "Id", "Nom");
 
-            // Liste des v�t�rinaires et assistants pour le dropdown
-            Veterinaires = new List<ApplicationUser>();
             var users = _userManager.Users.ToList();
+            var vets = new List<ApplicationUser>();
+
             foreach (var user in users)
             {
-                if (await _userManager.IsInRoleAsync(user, "V�t�rinaire") ||
+                if (await _userManager.IsInRoleAsync(user, "Vétérinaire") ||
                     await _userManager.IsInRoleAsync(user, "Assistant"))
-                {
-                    Veterinaires.Add(user);
-                }
+                    vets.Add(user);
             }
+
+            VeterinairesSelectList = new SelectList(vets, "Id", "UserName");
 
             return Page();
         }
 
+        // 🔹 POST
+        public string ErrorMessage { get; set; }  // 🔹 pour envoyer l'erreur à la page
+
         public async Task<IActionResult> OnPostAsync()
         {
+            RendezVous.ReceptionnisteId =
+                User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
+            // 🔥 LIGNE CLÉ — OBLIGATOIRE
+            ModelState.Remove("RendezVous.ReceptionnisteId");
+
             if (!ModelState.IsValid)
+            {
+                // DEBUG RÉEL
+                foreach (var error in ModelState)
+                {
+                    foreach (var subError in error.Value.Errors)
+                    {
+                        Console.WriteLine($"❌ {error.Key}: {subError.ErrorMessage}");
+                    }
+                }
+
+                TempData["Error"] = "Le formulaire contient des erreurs.";
                 return Page();
+            }
 
-            // R�ceptionniste connect�
-            RendezVous.ReceptionnisteId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier).Value;
-
-            _context.Set<Rv>().Add(RendezVous);
+            _context.RendezVous.Add(RendezVous);
             await _context.SaveChangesAsync();
 
-            return RedirectToPage("/RendezVous/Index");
+            TempData["Success"] = "Rendez-vous créé avec succès";
+            return RedirectToPage("./Index");
         }
     }
-}
+    }
+
 

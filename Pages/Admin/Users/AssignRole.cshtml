@@ -1,17 +1,45 @@
 ﻿@page
 @model AssignRoleModel
+@{
+    Layout = "_Layout";
+}
 
-<h2>Attribuer un rôle</h2>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
 
-<p>Utilisateur : <strong>@Model.User.Email</strong></p>
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h3 class="card-title mb-4 text-center text-primary">🛡️ Attribuer un rôle</h3>
 
-<form method="post">
-    <select asp-for="SelectedRole" class="form-control mb-2">
-        @foreach (var role in Model.Roles)
-        {
-            <option value="@role.Name">@role.Name</option>
-        }
-    </select>
+                    <p class="text-center">
+                        <strong>Utilisateur :</strong> @Model.User.Email
+                    </p>
 
-    <button class="btn btn-primary">Enregistrer</button>
-</form>
+                    <form method="post">
+
+                        <div class="mb-3">
+                            <label asp-for="SelectedRole" class="form-label">Sélectionner un rôle</label>
+                            <select asp-for="SelectedRole" class="form-select">
+                                @foreach (var role in Model.Roles)
+                                {
+                                    <option value="@role.Name">@role.Name</option>
+                                }
+                            </select>
+                            <span asp-validation-for="SelectedRole" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <a asp-page="/Admin/Users/Index" class="btn btn-secondary">⬅ Retour</a>
+                            <button type="submit" class="btn btn-primary">💾 Enregistrer</button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+

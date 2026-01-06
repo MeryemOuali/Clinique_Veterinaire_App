@@ -1,0 +1,37 @@
+﻿@page
+@model Clinique_VeterinaireApp.Pages.Receptionniste.Clients.IndexModel
+@{
+    Layout = "_Layout";
+}
+<a asp-page="Create" class="btn btn-primary">Ajouter un client</a>
+<h2>Liste des clients</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Téléphone</th>
+            <th>Email</th>
+            <th>Animaux</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var client in Model.Proprietaires)
+        {
+            <tr>
+                <td>@client.Nom</td>
+                <td>@client.Prenom</td>
+                <td>@client.Telephone</td>
+                <td>@client.Email</td>
+                <td>
+                    <a asp-page="/Receptionniste/Animals/ByClient" asp-route-clientId="@client.Id" class="btn btn-info btn-sm">
+                        Voir les animaux
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+

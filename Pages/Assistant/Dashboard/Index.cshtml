@@ -1,8 +1,10 @@
 ﻿@page
 @model Clinique_VeterinaireApp.Pages.Assistant.Dashboard.IndexModel
-
 @{
     ViewData["Title"] = "Dashboard Assistant";
+}
+@{
+    Layout = "_Layout";
 }
 
 <h1 class="mb-2">Dashboard Assistant</h1>
@@ -55,10 +57,9 @@
 
 <hr />
 
-<a asp-area="Identity"
-   asp-page="/Account/Logout"
-   class="btn btn-danger">
-    🔒 Se déconnecter
-</a>
-
+<form method="post" asp-area="Identity" asp-page="/Account/Logout">
+    <button type="submit" class="btn btn-danger">
+        🔒 Se déconnecter
+    </button>
+</form>
 

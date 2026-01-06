@@ -18,6 +18,9 @@ namespace Clinique_VeterinaireApp.Data
         public DbSet<Facture> Factures { get; set; }
         public DbSet<Proprietaire> Proprietaires { get; set; }
         public DbSet<InventaireItem> Inventaire { get; set; }
+        public DbSet<Setting> Settings { get; set; }
+        public DbSet<Log> Logs { get; set; }
+        public object Animaux { get; internal set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

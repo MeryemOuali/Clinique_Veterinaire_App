@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Clinique_VeterinaireApp.Pages.Animals
 {
-    [Authorize(Roles = "Administrateur,Assistant")]
+    [Authorize(Roles = "Administrateur,Assistant,Client")]
     public class IndexModel : PageModel
     {
         private readonly ApplicationDbContext _context;

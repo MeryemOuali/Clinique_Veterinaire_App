@@ -1,0 +1,36 @@
+﻿@page
+@model IndexModel
+@{
+    Layout = "_Layout";
+}
+<h2>🐶 Liste des animaux</h2>
+
+<a asp-page="Create" class="btn btn-primary mb-3">➕ Ajouter un animal</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Espèce</th>
+            <th>Race</th>
+            <th>Propriétaire</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var a in Model.Animaux)
+        {
+            <tr>
+                <td>@a.Nom</td>
+                <td>@a.Espece</td>
+                <td>@a.Race</td>
+                <td>@a.Proprietaire?.Nom</td>
+                <td>
+                    <a asp-page="Edit" asp-route-id="@a.Id" class="btn btn-warning btn-sm">✏️</a>
+                    <a asp-page="Delete" asp-route-id="@a.Id" class="btn btn-danger btn-sm">🗑</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

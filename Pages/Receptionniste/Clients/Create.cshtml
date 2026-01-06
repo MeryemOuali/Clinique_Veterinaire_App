@@ -1,0 +1,44 @@
+﻿@page
+@model Clinique_VeterinaireApp.Pages.Receptionniste.Clients.CreateModel
+@{
+    ViewData["Title"] = "Ajouter un client";
+}
+@{
+    Layout = "_Layout";
+}
+
+<h2>➕ Ajouter un nouveau client</h2>
+<hr />
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="Proprietaire.Nom" class="form-label">Nom</label>
+        <input asp-for="Proprietaire.Nom" class="form-control" />
+        <span asp-validation-for="Proprietaire.Nom" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Proprietaire.Prenom" class="form-label">Prénom</label>
+        <input asp-for="Proprietaire.Prenom" class="form-control" />
+        <span asp-validation-for="Proprietaire.Prenom" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Proprietaire.Telephone" class="form-label">Téléphone</label>
+        <input asp-for="Proprietaire.Telephone" class="form-control" />
+        <span asp-validation-for="Proprietaire.Telephone" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Proprietaire.Email" class="form-label">Email</label>
+        <input asp-for="Proprietaire.Email" class="form-control" />
+        <span asp-validation-for="Proprietaire.Email" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Ajouter</button>
+    <a asp-page="/Receptionniste/Clients/Index" class="btn btn-secondary">Annuler</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

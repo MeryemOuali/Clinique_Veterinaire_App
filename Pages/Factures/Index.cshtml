@@ -3,7 +3,9 @@
 @{
     ViewData["Title"] = "Factures";
 }
-
+@{
+    Layout = "_Layout";
+}
 <h1>Factures</h1>
 
 <a asp-page="/Factures/Create" class="btn btn-success mb-3">💳 Nouvelle Facture</a>
@@ -29,7 +31,9 @@
                 <td>@(f.EstPaye ? "Oui" : "Non")</td>
                 <td>@f.ModePaiement</td>
                 <td>
-                    <a asp-page="/Factures/Details" asp-route-id="@f.Id" class="btn btn-info btn-sm">Voir</a>
+                    <a asp-page="/Factures/Details" asp-route-id="@f.Id" class="btn btn-info btn-sm me-1">Voir</a>
+                    <a asp-page="/Factures/Edit" asp-route-id="@f.Id" class="btn btn-primary btn-sm me-1">✏️ Modifier</a>
+                    <a asp-page="/Factures/Delete" asp-route-id="@f.Id" class="btn btn-danger btn-sm">🗑 Supprimer</a>
                 </td>
             </tr>
         }

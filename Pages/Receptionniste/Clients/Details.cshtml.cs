@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace Clinique_VeterinaireApp.Pages.Inventory
+namespace Clinique_VeterinaireApp.Pages.Receptionniste.Clients
 {
-    public class CreateModel : PageModel
+    public class DetailsModel : PageModel
     {
         public void OnGet()
         {

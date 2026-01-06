@@ -1,0 +1,28 @@
+﻿@page
+@model Clinique_VeterinaireApp.Pages.Admin.Settings.CreateModel
+@{
+    Layout = "_Layout";
+}
+<h2>Ajouter un paramètre</h2>
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="Setting.Key" class="form-label"></label>
+        <input asp-for="Setting.Key" class="form-control" />
+        <span asp-validation-for="Setting.Key" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Setting.Value" class="form-label"></label>
+        <input asp-for="Setting.Value" class="form-control" />
+        <span asp-validation-for="Setting.Value" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Enregistrer
+    </button>
+
+    <a asp-page="Index" class="btn btn-secondary">
+        Retour
+    </a>
+</form>

@@ -1,4 +1,4 @@
-using Clinique_VeterinaireApp.Data;
+﻿using Clinique_VeterinaireApp.Data;
 using Clinique_VeterinaireApp.Data.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -17,8 +17,15 @@ namespace Clinique_VeterinaireApp.Pages.Animals
             _context = context;
         }
 
+        // Propriété pour afficher l'animal
         public Animal Animal { get; set; }
+
+        // Liste des consultations existantes
         public IList<Consultation> Consultations { get; set; }
+
+        // 🔹 Propriété pour lier le formulaire d'ajout de consultation
+        [BindProperty]
+        public Consultation NewConsultation { get; set; }
 
         public async Task<IActionResult> OnGetAsync(int id)
         {
@@ -37,7 +44,8 @@ namespace Clinique_VeterinaireApp.Pages.Animals
 
             return Page();
         }
-    }
+    
+}
 }
 
 

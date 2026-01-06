@@ -1,0 +1,20 @@
+﻿@page
+@model Clinique_VeterinaireApp.Pages.Client.Profile.IndexModel
+@{
+    ViewData["Title"] = "Mon Profil";
+}
+@{
+    Layout = "_Layout";
+}
+<h1>👤 Mon profil</h1>
+<hr />
+
+<div class="card p-3 shadow-sm">
+    <p><strong>Nom :</strong> @Model.Client.Nom</p>
+    <p><strong>Prénom :</strong> @Model.Client.Prenom</p>
+    <p><strong>Email :</strong> @Model.Client.Email</p>
+    <p><strong>Téléphone :</strong> @Model.Client.PhoneNumber</p>
+
+    <a asp-page="./Edit" class="btn btn-primary mt-2">Modifier mes informations</a>
+</div>
+

@@ -1,26 +1,34 @@
 ﻿@page
 @model Clinique_VeterinaireApp.Pages.RendezVous.CreateModel
+@{
+    Layout = "_Layout";
+}
 
 <h2>Nouvel rendez-vous</h2>
+
+<div asp-validation-summary="All" class="text-danger"></div>
 
 <form method="post">
     <div class="mb-3">
         <label asp-for="RendezVous.Date"></label>
         <input asp-for="RendezVous.Date" type="datetime-local" class="form-control" />
+        <span asp-validation-for="RendezVous.Date" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
         <label asp-for="RendezVous.AnimalId">Animal</label>
-        <select asp-for="RendezVous.AnimalId" class="form-select" asp-items="@(new SelectList(Model.Animaux, "Id", "Nom"))">
+        <select asp-for="RendezVous.AnimalId" class="form-select" asp-items="Model.AnimauxSelectList">
             <option value="">-- Sélectionner un animal --</option>
         </select>
+        <span asp-validation-for="RendezVous.AnimalId" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
         <label asp-for="RendezVous.VeterinaireId">Vétérinaire</label>
-        <select asp-for="RendezVous.VeterinaireId" class="form-select" asp-items="@(new SelectList(Model.Veterinaires, "Id", "UserName"))">
+        <select asp-for="RendezVous.VeterinaireId" class="form-select" asp-items="Model.VeterinairesSelectList">
             <option value="">-- Sélectionner un vétérinaire --</option>
         </select>
+        <span asp-validation-for="RendezVous.VeterinaireId" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
@@ -31,9 +39,19 @@
             <option>Annulé</option>
             <option>Terminé</option>
         </select>
+        <span asp-validation-for="RendezVous.Statut" class="text-danger"></span>
     </div>
 
     <button type="submit" class="btn btn-success">Créer</button>
     <a asp-page="/RendezVous/Index" class="btn btn-secondary">Annuler</a>
 </form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+
+
+
+
 

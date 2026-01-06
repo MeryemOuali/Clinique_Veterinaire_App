@@ -2,27 +2,35 @@
 @model Clinique_VeterinaireApp.Pages.Inventaire.EditModel
 @{
     ViewData["Title"] = "Modifier un produit";
+    Layout = "_Layout";
 }
 
 <h1>Modifier un produit</h1>
 
 <form method="post">
+
+    <!-- ⚠️ ID OBLIGATOIRE -->
+    <input type="hidden" asp-for="Item.Id" />
+
     <div class="mb-3">
         <label asp-for="Item.Nom" class="form-label"></label>
         <input asp-for="Item.Nom" class="form-control" />
+        <span asp-validation-for="Item.Nom" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
         <label asp-for="Item.Type" class="form-label"></label>
         <select asp-for="Item.Type" class="form-control">
-            <option>Médicament</option>
-            <option>Matériel</option>
+            <option value="Médicament">Médicament</option>
+            <option value="Matériel">Matériel</option>
         </select>
+        <span asp-validation-for="Item.Type" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
         <label asp-for="Item.Quantite" class="form-label"></label>
         <input asp-for="Item.Quantite" class="form-control" type="number" min="0" />
+        <span asp-validation-for="Item.Quantite" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
@@ -30,7 +38,11 @@
         <textarea asp-for="Item.Description" class="form-control"></textarea>
     </div>
 
-    <button type="submit" class="btn btn-warning">Modifier</button>
+    <button type="submit" class="btn btn-warning">💾 Modifier</button>
     <a asp-page="Index" class="btn btn-secondary">Annuler</a>
 </form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
 

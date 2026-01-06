@@ -2,19 +2,63 @@
 @model Clinique_VeterinaireApp.Pages.Animals.DetailsModel
 @{
     ViewData["Title"] = "Détails de l'animal";
+    Layout = "_Layout";
 }
 
-<h2>Détails de l'animal</h2>
-
-<div class="card mb-3">
-    <div class="card-body">
-        <p><strong>Nom :</strong> @Model.Animal.Nom</p>
-        <p><strong>Espèce :</strong> @Model.Animal.Espece</p>
-        <p><strong>Race :</strong> @Model.Animal.Race</p>
-        <p><strong>Date de naissance :</strong> @Model.Animal.DateNaissance.ToShortDateString()</p>
-        <p><strong>Propriétaire :</strong> @Model.Animal.Proprietaire.Nom</p>
+<div class="container mt-5" style="max-width: 700px;">
+    <div class="card shadow-sm border-primary rounded-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">🐾 Détails de l'animal</h4>
+        </div>
+        <div class="card-body">
+            <p class="mb-2"><strong>Nom :</strong> @Model.Animal.Nom</p>
+            <p class="mb-2"><strong>Espèce :</strong> @Model.Animal.Espece</p>
+            <p class="mb-2"><strong>Race :</strong> @Model.Animal.Race</p>
+            <p class="mb-2"><strong>Date de naissance :</strong> @Model.Animal.DateNaissance.ToShortDateString()</p>
+            <p class="mb-2"><strong>Propriétaire :</strong> @Model.Animal.Proprietaire.Nom</p>
+        </div>
+        <div class="card-footer d-flex justify-content-end gap-2">
+            <a asp-page="/Animals/MedicalHistory" asp-route-id="@Model.Animal.Id" class="btn btn-info">
+                📋 Historique médical
+            </a>
+            <a asp-page="/Animals/Index" class="btn btn-secondary">
+                Retour à la liste
+            </a>
+        </div>
     </div>
 </div>
-<a asp-page="/Animals/MedicalHistory" asp-route-id="@Model.Animal.Id" class="btn btn-info me-2">📋 Historique médical</a>
-<a asp-page="/Animals/Index" class="btn btn-secondary">Retour à la liste</a>
+
+<style>
+    .card {
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .card-header {
+        font-size: 1.25rem;
+        font-weight: 600;
+    }
+
+    .card-body p {
+        font-size: 1.05rem;
+    }
+
+    .btn-info {
+        transition: all 0.3s ease;
+    }
+
+    .btn-info:hover {
+        background-color: #0b5ed7;
+        transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+        transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+        background-color: #6c757d;
+        transform: translateY(-2px);
+    }
+</style>
 

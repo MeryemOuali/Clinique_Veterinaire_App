@@ -1,11 +1,14 @@
 using Clinique_VeterinaireApp.Data;
 using Clinique_VeterinaireApp.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 
 namespace Clinique_VeterinaireApp.Pages.Animals
 {
+    [Authorize(Roles = "Administrateur,Assistant")]
+
     public class DetailsModel : PageModel
     {
         private readonly ApplicationDbContext _context;

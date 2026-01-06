@@ -1,4 +1,4 @@
-using Clinique_VeterinaireApp.Data;
+ï»¿using Clinique_VeterinaireApp.Data;
 using Clinique_VeterinaireApp.Data.Models;
 using Clinique_VeterinaireApp.Models;
 using Microsoft.AspNetCore.Authorization;
@@ -30,7 +30,7 @@ namespace Clinique_VeterinaireApp.Pages.RendezVous
 
         public async Task<IActionResult> OnGetAsync(int id)
         {
-            // Récupérer le rendez-vous
+            // RÃ©cupÃ©rer le rendez-vous
             RendezVous = await _context.Set<Rv>()
                 .Include(r => r.Animal)
                 .FirstOrDefaultAsync(r => r.Id == id);
@@ -43,12 +43,12 @@ namespace Clinique_VeterinaireApp.Pages.RendezVous
                 .Include(a => a.Proprietaire)
                 .ToListAsync();
 
-            // Liste des vétérinaires pour le dropdown
+            // Liste des vÃ©tÃ©rinaires pour le dropdown
             Veterinaires = new List<ApplicationUser>();
             var users = _userManager.Users.ToList();
             foreach (var user in users)
             {
-                if (await _userManager.IsInRoleAsync(user, "Vétérinaire") ||
+                if (await _userManager.IsInRoleAsync(user, "VÃ©tÃ©rinaire") ||
                     await _userManager.IsInRoleAsync(user, "Assistant"))
                 {
                     Veterinaires.Add(user);
@@ -63,19 +63,19 @@ namespace Clinique_VeterinaireApp.Pages.RendezVous
             if (!ModelState.IsValid)
                 return Page();
 
-            _context.Attach(RendezVous).State = EntityState.Modified;
+            // ðŸ”´ RÃ‰CUPÃ‰RER L'EXISTANT DEPUIS LA BD
+            var rvDb = await _context.RendezVous
+                .AsNoTracking()
+                .FirstOrDefaultAsync(r => r.Id == RendezVous.Id);
 
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!RendezVousExists(RendezVous.Id))
-                    return NotFound();
-                else
-                    throw;
-            }
+            if (rvDb == null)
+                return NotFound();
+
+            // ðŸ”´ NE PAS PERDRE LE ReceptionnisteId
+            RendezVous.ReceptionnisteId = rvDb.ReceptionnisteId;
+
+            _context.Update(RendezVous);
+            await _context.SaveChangesAsync();
 
             return RedirectToPage("/RendezVous/Index");
         }

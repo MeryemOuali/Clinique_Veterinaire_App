@@ -1,0 +1,61 @@
+﻿@page
+@model Clinique_VeterinaireApp.Pages.Receptionniste.DashboardModel
+@{
+    Layout = "_Layout";
+}
+@{
+    ViewData["Title"] = "Dashboard Réceptionniste";
+}
+
+<h1 class="mb-2">Dashboard Réceptionniste</h1>
+<p class="text-muted">Accès rapide aux fonctionnalités</p>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">📅 Rendez-vous</h5>
+                <p class="card-text">Planifier et gérer les consultations</p>
+                <a asp-page="/RendezVous/Index" class="btn btn-primary">
+                    Accéder
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">💳 Facturation</h5>
+                <p class="card-text">Créer et gérer les factures</p>
+                <a asp-page="/Factures/Index" class="btn btn-success">
+                    Accéder
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">👤 Clients</h5>
+                <p class="card-text">Gérer les propriétaires et leurs animaux</p>
+                <a asp-page="/Receptionniste/Clients/Index" class="btn btn-primary">
+                    👤 Gérer les clients
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<hr />
+
+<form method="post" asp-area="Identity" asp-page="/Account/Logout">
+    <button type="submit" class="btn btn-danger">
+        🔒 Se déconnecter
+    </button>
+</form>
+
+

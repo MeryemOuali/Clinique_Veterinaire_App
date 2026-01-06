@@ -1,50 +1,171 @@
 ﻿@page "{id:int}"
 @model Clinique_VeterinaireApp.Pages.Animals.MedicalHistoryModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Historique médical";
+}
 
-<h2>Historique médical</h2>
+<style>
+    .medical-container {
+        margin-top: 30px;
+    }
 
-<div class="card mb-3">
-    <div class="card-body">
-        <h5>@Model.Animal.Nom</h5>
-        <p>
-            <strong>Propriétaire :</strong>
-            @Model.Animal.Proprietaire.Nom @Model.Animal.Proprietaire.Prenom
-        </p>
+    .medical-title {
+        font-weight: bold;
+        color: #0d6efd;
+    }
+
+    .animal-card {
+        border-radius: 14px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        border: none;
+    }
+
+    .animal-name {
+        font-weight: 600;
+        font-size: 1.2rem;
+    }
+
+    .badge-info-custom {
+        background-color: #0dcaf0;
+        font-size: 0.95rem;
+    }
+
+    .table thead {
+        background-color: #f8f9fa;
+    }
+
+    .table td {
+        vertical-align: middle;
+    }
+
+    .truncate {
+        max-width: 220px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .action-btn {
+        border-radius: 6px;
+        padding: 4px 8px;
+    }
+
+    .bottom-actions {
+        margin-top: 30px;
+    }
+</style>
+
+<div class="container medical-container">
+
+    <!-- Titre + bouton -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="medical-title">📋 Historique médical</h2>
+
+        <a asp-page="/Consultations/Create"
+           asp-route-animalId="@Model.Animal.Id"
+           class="btn btn-success shadow-sm">
+            ➕ Nouvelle consultation
+        </a>
     </div>
+
+    <!-- Carte Animal -->
+    <div class="card animal-card mb-4">
+        <div class="card-body">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="animal-name">🐾 @Model.Animal.Nom</div>
+                    <div class="text-muted mt-1">
+                        <strong>Propriétaire :</strong>
+                        @Model.Animal.Proprietaire.Nom @Model.Animal.Proprietaire.Prenom
+                    </div>
+                </div>
+                <div class="col-md-6 text-md-end mt-3 mt-md-0">
+                    <span class="badge badge-info-custom">
+                        @Model.Consultations.Count() consultation(s)
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tableau consultations -->
+    <div class="card animal-card">
+        <div class="card-body">
+            <h5 class="fw-bold mb-3">🩺 Consultations</h5>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Diagnostic</th>
+                            <th>Traitement</th>
+                            <th>Assistant</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var c in Model.Consultations)
+                        {
+                            <tr>
+                                <td>@c.DateConsultation.ToShortDateString()</td>
+
+                                <td class="truncate" title="@c.Diagnostic">
+                                    @c.Diagnostic
+                                </td>
+
+                                <td class="truncate" title="@c.Traitement">
+                                    @c.Traitement
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-secondary">
+                                        @c.Assistant?.UserName
+                                    </span>
+                                </td>
+
+                                <td class="text-center">
+                                    <a asp-page="/Consultations/Edit"
+                                       asp-route-id="@c.Id"
+                                       class="btn btn-outline-warning btn-sm action-btn me-1">
+                                        ✏️
+                                    </a>
+
+                                    <a asp-page="/Consultations/Delete"
+                                       asp-route-id="@c.Id"
+                                       class="btn btn-outline-danger btn-sm action-btn">
+                                        🗑️
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+
+                        @if (!Model.Consultations.Any())
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">
+                                    Aucune consultation enregistrée.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Boutons bas -->
+    <div class="d-flex justify-content-between bottom-actions">
+        <a asp-page="/Animals/Index" class="btn btn-secondary">
+            ⬅ Retour
+        </a>
+
+        <a asp-page="/RendezVous/Create" class="btn btn-primary">
+            📅 Nouveau rendez-vous
+        </a>
+    </div>
+
 </div>
 
-<a asp-page="/Consultations/Create"
-   asp-route-animalId="@Model.Animal.Id"
-   class="btn btn-success mb-3">
-    ➕ Nouvelle consultation
-</a>
-
-<table class="table table-bordered">
-    <thead>
-        <tr>
-            <th>Date</th>
-            <th>Diagnostic</th>
-            <th>Traitement</th>
-            <th>Assistant</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var c in Model.Consultations)
-        {
-            <tr>
-                <td>@c.DateConsultation.ToShortDateString()</td>
-                <td>@c.Diagnostic</td>
-                <td>@c.Traitement</td>
-                <td>@c.Assistant?.UserName</td>
-                <td>
-                    <a asp-page="/Consultations/Edit" asp-route-id="@c.Id" class="btn btn-sm btn-warning">✏️ Modifier</a>
-                    <a asp-page="/Consultations/Delete" asp-route-id="@c.Id" class="btn btn-sm btn-danger">🗑️Supprimer</a>
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
-<a asp-page="/RendezVous/Create" class="btn btn-success mb-3">➕ Nouveau rendez-vous</a>
-<a asp-page="/Animals/Index" class="btn btn-secondary">⬅ Retour</a>
 
